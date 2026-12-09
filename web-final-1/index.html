@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="현재 상영 중인 영화와 박스오피스, 관련 도서를 한곳에서 찾아보는 무비앤북">
+  <title>무비앤북 | 영화 보드</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="board-hero">
+      <p class="eyebrow">MOVIE DISCOVERY ARCHIVE</p>
+      <h1>오늘은 어떤 영화를 볼까요?</h1>
+      <p class="hero-copy">상영 중인 영화를 둘러보고, 마음에 드는 작품은 나만의 보관함에 담아 보세요.</p>
+    </section>
+
+    <section class="board-tools">
+      <form id="searchForm" class="search-form">
+        <label class="sr-only" for="q">영화 제목 검색</label>
+        <input id="q" name="q" type="search" placeholder="영화 제목을 검색하세요" autocomplete="off">
+        <button class="primary-button" type="submit">검색</button>
+        <button class="subtle-button" id="resetSearch" type="button">전체 보기</button>
+      </form>
+
+      <div class="tool-row">
+        <label class="sort-control" for="sort">
+          <span>정렬</span>
+          <select id="sort">
+            <option value="date">개봉일 최신순</option>
+            <option value="rating">평점 높은 순</option>
+            <option value="title">제목 가나다순</option>
+          </select>
+        </label>
+
+        <label class="liked-filter" for="likedOnly">
+          <input id="likedOnly" type="checkbox">
+          <span>찜한 영화만 보기</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="result-summary">
+      <p>
+        <strong id="count">영화 0편</strong>
+        <span class="summary-divider">·</span>
+        찜한 영화 <strong id="likeCount">0</strong>편
+      </p>
+      <button id="clearLiked" class="text-button" type="button">찜 모두 지우기</button>
+    </section>
+
+    <section id="board" class="board"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>

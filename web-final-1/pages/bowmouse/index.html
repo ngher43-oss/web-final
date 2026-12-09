@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="영화와 관련된 도서를 검색하는 무비앤북 플러스원 페이지">
+  <title>영화에서 책으로 | 무비앤북</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="book-hero">
+      <p class="book-eyebrow">FROM MOVIE TO BOOK</p>
+      <h1>영화에서 책으로</h1>
+      <p>영화 제목이나 작품의 키워드를 입력해 관련 도서를 찾아보세요.</p>
+    </section>
+
+    <section class="book-search-panel">
+      <form id="bookSearchForm" class="book-search-form">
+        <label class="sr-only" for="bookQuery">검색어</label>
+
+        <input
+          id="bookQuery"
+          type="search"
+          placeholder="예: 인터스텔라, 우주, 인공지능"
+          autocomplete="off"
+          required
+        >
+
+        <label class="sr-only" for="searchTarget">검색 범위</label>
+
+        <select id="searchTarget">
+          <option value="">전체 검색</option>
+          <option value="title">도서 제목</option>
+          <option value="publisher">출판사</option>
+          <option value="person">저자·인물</option>
+          <option value="isbn">ISBN</option>
+        </select>
+
+        <button type="submit">도서 찾기</button>
+      </form>
+
+      <div class="quick-search">
+        <span>추천 검색어</span>
+        <button type="button" data-query="인터스텔라">인터스텔라</button>
+        <button type="button" data-query="인공지능">인공지능</button>
+        <button type="button" data-query="우주 탐사">우주 탐사</button>
+      </div>
+    </section>
+
+    <section class="book-result-heading">
+      <div>
+        <h2>검색 결과</h2>
+        <p id="resultSummary">검색어를 입력하면 관련 도서가 표시됩니다.</p>
+      </div>
+
+      <label class="sort-books" for="bookSort">
+        정렬
+        <select id="bookSort">
+          <option value="accuracy">정확도순</option>
+          <option value="latest">발간일순</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="result" class="book-results"></section>
+
+    <nav id="pagination" class="pagination" aria-label="도서 검색 페이지 이동" hidden>
+      <button id="prevPage" type="button">이전</button>
+      <span id="pageLabel">1 페이지</span>
+      <button id="nextPage" type="button">다음</button>
+    </nav>
+
+    <p class="book-disclaimer">
+      검색 결과는 입력한 키워드와 관련된 도서입니다. 특정 영화의 공식 원작 도서라는 의미는 아닙니다.
+    </p>
+  </main>
+
+  <footer id="site-footer">
+    <p>도서 정보 및 표지: 카카오 다음 책 검색 API</p>
+  </footer>
+
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

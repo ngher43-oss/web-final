@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고지 | 무비앤북</title>
+  <link rel="stylesheet" href="common.css">
+
+  <style>
+    main {
+      max-width: 900px;
+    }
+
+    .notice-intro {
+      margin: 18px 0 22px;
+      color: var(--muted);
+    }
+
+    .notice-card {
+      margin: 12px 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .notice-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .notice-card p,
+    .notice-card li {
+      line-height: 1.8;
+    }
+
+    .notice-card ul {
+      padding-left: 21px;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #eef1f5;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <h1>이용 및 데이터 고지</h1>
+
+    <p class="notice-intro">
+      무비앤북이 사용하는 데이터 출처와 입력 정보, 브라우저 저장 방식에 관한 안내입니다.
+    </p>
+
+    <section class="notice-card">
+      <h2>1. 출처와 라이선스</h2>
+
+      <ul>
+        <li>
+          영화 정보와 포스터:
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)</a>
+          API를 사용합니다. 이 제품은 TMDB API를 사용하지만 TMDB가 보증하거나 인증한 제품은 아닙니다.
+        </li>
+
+        <li>
+          박스오피스:
+          영화진흥위원회 영화관입장권통합전산망(KOBIS) 오픈 API를 사용합니다.
+          <a href="https://www.kobis.or.kr/" target="_blank" rel="noopener noreferrer">KOBIS 홈페이지</a>
+        </li>
+
+        <li>
+          도서 정보와 표지:
+          <a href="https://developers.kakao.com/docs/ko/daum-search/dev-guide" target="_blank" rel="noopener noreferrer">카카오 디벨로퍼스 다음 책 검색 API</a>
+          를 사용합니다.
+        </li>
+      </ul>
+    </section>
+
+    <section class="notice-card">
+      <h2>2. API 키 관리 방법</h2>
+
+      <p>
+        TMDB와 KOBIS 키는 루트 폴더의
+        <code>keys.js</code>에 저장합니다.
+        카카오 책 검색 키는
+        <code>pages/bowmouse/keys.js</code>에 저장합니다.
+      </p>
+
+      <p>
+        정적 웹사이트에서 사용하는 키는 브라우저에 전달되므로 GitHub 저장소와 배포 사이트에서 공개될 수 있습니다.
+      </p>
+
+      <p>
+        따라서 이 프로젝트에는 과제용으로 발급한 키만 사용하며,
+        결제 정보가 연결된 키나 비밀번호, GitHub 토큰은 저장하지 않습니다.
+        실제 서비스라면 API 키를 서버에 보관하고 서버가 대신 API를 호출해야 합니다.
+      </p>
+    </section>
+
+    <section class="notice-card">
+      <h2>3. 입력값의 행방</h2>
+
+      <ul>
+        <li>
+          영화 보드 검색어는 TMDB 검색 API 요청에 사용됩니다.
+          사이트 자체의 별도 데이터베이스에는 저장하지 않습니다.
+        </li>
+
+        <li>
+          박스오피스 페이지는 이용자의 검색어 대신 실행 시점의 어제 날짜를 KOBIS API에 전달합니다.
+        </li>
+
+        <li>
+          플러스원 페이지의 도서 검색어와 검색 조건은 카카오 책 검색 API로 전달됩니다.
+        </li>
+      </ul>
+    </section>
+
+    <section class="notice-card">
+      <h2>4. 저장값 지우는 법</h2>
+
+      <p>
+        영화 찜 목록은 현재 브라우저의
+        <code>localStorage</code> 중
+        <code>final-liked</code> 항목에 영화 ID 배열로 저장됩니다.
+        영화 보드의 '찜 모두 지우기' 버튼을 누르면 삭제할 수 있습니다.
+      </p>
+
+      <p>
+        또는 브라우저 개발자 도구의 Application 또는 저장소 메뉴에서 Local Storage를 선택하고
+        현재 사이트 도메인의 <code>final-liked</code> 항목을 삭제할 수 있습니다.
+      </p>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>

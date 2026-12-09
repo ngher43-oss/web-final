@@ -1,0 +1,131 @@
+:root {
+  --accent: #b7833f;
+}
+
+main {
+  max-width: 1050px;
+}
+
+.back {
+  margin: 22px 0 14px;
+}
+
+.back a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+#detail {
+  display: grid;
+  grid-template-columns: minmax(210px, 330px) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 54px);
+  align-items: start;
+  margin: 18px 0 42px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+}
+
+.detail-poster-wrap {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e5e9ef;
+}
+
+.detail-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.detail-info {
+  min-width: 0;
+}
+
+.detail-kicker {
+  margin: 4px 0 8px;
+  color: #a17439;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.detail-info h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.detail-tagline {
+  margin: 12px 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.detail-rating {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #17243a;
+  color: #f1d5a4;
+  font-weight: 800;
+}
+
+.detail-overview {
+  margin: 14px 0 22px;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.detail-facts div {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fafbfc;
+}
+
+.detail-facts dt {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.detail-facts dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.homepage-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #8a5c22;
+  font-weight: 800;
+}
+
+@media (max-width: 680px) {
+  #detail {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-poster-wrap {
+    width: min(260px, 100%);
+    margin: 0 auto;
+  }
+
+  .detail-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}

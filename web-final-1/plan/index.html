@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 무비앤북 (Movie &amp; Book)</title>
+  <style>
+    :root {
+      --deep: #1f3a68;
+      --line: #d4dbe6;
+      --head: #e8eef7;
+      --bg: #f4f6fa;
+      --accent: #6255c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 28px 40px;
+      background: var(--bg);
+      color: #222;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 18px;
+      border-bottom: 3px solid var(--deep);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin: 0;
+      color: var(--deep);
+    }
+
+    header p {
+      margin: 0;
+      color: #555;
+    }
+
+    header a {
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+    }
+
+    section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px 16px;
+      min-width: 0;
+    }
+
+    section.wide {
+      grid-column: 1 / -1;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 9px;
+      color: var(--deep);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+
+    .tbl {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 640px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid #c9d2e0;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--head);
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: Consolas, "D2Coding", monospace;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .note {
+      color: #596579;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #e8f7f2;
+      color: #14745e;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .shot {
+      border: 1px solid #b8c2d2;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .shot .bar {
+      background: #e9ecf1;
+      padding: 6px 10px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #333;
+      overflow-wrap: anywhere;
+    }
+
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      background: #f7f8fb;
+    }
+
+    figcaption {
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    .sk {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .sk figure {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .schedule {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+
+    .week {
+      background: #f4f6fb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .week b {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .risk {
+      margin-top: 8px;
+      padding: 9px 11px;
+      background: #fff8e9;
+      border-left: 3px solid #d59b34;
+      border-radius: 0 7px 7px 0;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: #68758a;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 14px 14px 30px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section.wide {
+        grid-column: auto;
+      }
+
+      .sk, .schedule {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sk figure {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p>
+      <strong>무비앤북 (Movie &amp; Book)</strong> /
+      <a href="https://bowmouse.github.io/web-final/plan/">
+        https://bowmouse.github.io/web-final/plan/
+      </a>
+    </p>
+  </header>
+
+  <div class="grid">
+
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : 전동찬</li>
+        <li>GitHub 아이디 : bowmouse</li>
+        <li>사이트 이름 : 무비앤북 (Movie &amp; Book)</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+
+      <p>
+        <b>한 줄</b> :
+        영화를 고르고 작품 정보를 확인하며,
+        관심 있는 주제의 책까지 찾아보고 싶은
+        영화·독서 취향 이용자를 위한 사이트
+      </p>
+
+      <ul>
+        <li>
+          <b>보드</b> :
+          현재 상영 중인 영화의 포스터와 제목,
+          개봉 연도, 평점 및 줄거리를 카드 형태로 제공한다.
+          제목 검색, 개봉일·평점·제목순 정렬,
+          찜하기와 찜한 영화만 보기 기능을 제공한다.
+        </li>
+
+        <li>
+          <b>박스오피스</b> :
+          KOBIS API를 이용해 일별 박스오피스 순위와
+          영화별 관객 정보를 확인할 수 있도록 한다.
+        </li>
+
+        <li>
+          <b>상세</b> :
+          영화의 줄거리와 평점 외에 장르, 상영시간,
+          제작 국가, 태그라인, 공식 홈페이지 등의
+          상세 정보를 제공한다.
+        </li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : 영화에서 책으로 이어지는 도서 검색</h2>
+
+      <p>
+        카카오 도서 검색 API를 이용해 영화 제목이나
+        관심 키워드로 책을 검색하고,
+        책 제목·저자·출판사·출간일·소개·표지 및
+        도서 정보 링크를 확인할 수 있는 페이지이다.
+      </p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>API</th>
+              <th>제공기관</th>
+              <th>대표 요청 주소</th>
+              <th>키 이름</th>
+              <th>키 발급 상태</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>도서 검색 API</td>
+              <td>Kakao Developers</td>
+
+              <td>
+                <code>
+                  GET https://dapi.kakao.com/v3/search/book?query=검색어&amp;size=10&amp;page=1&amp;sort=accuracy
+                </code>
+                <br>
+                <span class="note">
+                  요청 헤더:
+                  <code>Authorization: KakaoAK KEY</code>
+                </span>
+              </td>
+
+              <td>
+                <code>KAKAO_REST_API_KEY</code>
+              </td>
+
+              <td>
+                <span class="tag">받음</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        카카오 REST API 키는 요청 URL이 아니라
+        Authorization 헤더에 전달한다.
+        실제 키는 pages/bowmouse/keys.js에서 관리한다.
+      </p>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+
+      <figure>
+        <div class="shot">
+          <div class="bar">
+            GET https://dapi.kakao.com/v3/search/book?query=검색어&amp;size=10&amp;page=1&amp;sort=accuracy
+            | Authorization: KakaoAK KEY
+          </div>
+
+          <img
+            src="call.png"
+            alt="카카오 도서 검색 API 요청 정보와 성공 응답 헤더"
+          >
+        </div>
+
+        <figcaption>
+          call.png : 카카오 도서 검색 요청의 Request URL과
+          GET 방식, HTTP 200 OK 상태 및 JSON 응답 형식
+          (Content-Type)을 확인한 화면이다.
+        </figcaption>
+      </figure>
+
+      <p class="note">
+        ※ 첨부한 캡처는 Network의 머리글(Headers) 화면으로,
+        요청 성공 상태를 보여준다.
+        응답 데이터 자체를 요구하는 경우에는
+        같은 요청의 '응답(Response)' 탭 화면으로 교체하면 된다.
+      </p>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+
+      <div class="sk">
+        <figure>
+          <img
+            src="sketch-board.jpg"
+            alt="무비앤북 영화 게시판 페이지 스케치"
+          >
+
+          <figcaption>
+            <b>보드</b> :
+            상단 메뉴와 영화 커뮤니티 소개 영역,
+            게시판 목록 및 페이지 이동 영역으로 구성한다.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="sketch-plusone.jpg"
+            alt="무비앤북 플러스원 도서 검색 페이지 스케치"
+          >
+
+          <figcaption>
+            <b>플러스원</b> :
+            도서 검색창과 검색 결과 카드,
+            책 표지 및 상세 정보 확인 영역으로 구성한다.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+
+      <ul>
+        <li>
+          <b>누구에게</b> :
+          영화를 자주 보는 친구들과
+          같은 수업을 듣는 학우들에게 공유한다.
+        </li>
+
+        <li>
+          <b>왜 쓸모</b> :
+          영화 정보와 박스오피스 순위를 확인하고,
+          관심 있는 키워드로 책까지 검색할 수 있어
+          영화와 독서 취향을 함께 탐색하는 데 도움이 된다.
+        </li>
+
+        <li>
+          <b>받고 싶은 페이지</b> :
+          영화 OST 검색 페이지.
+          영화 제목으로 삽입곡과 음악가,
+          앨범 정보를 찾아볼 수 있는 페이지를 받아 보고 싶다.
+        </li>
+      </ul>
+    </section>
+
+    <section id="s7" class="wide">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+
+      <div class="schedule">
+        <div class="week">
+          <b>13주차</b>
+          영화 보드와 박스오피스, 상세 페이지의
+          API 연결 및 주요 기능 점검
+        </div>
+
+        <div class="week">
+          <b>14주차</b>
+          카카오 도서 검색 API 연결,
+          검색·정렬·페이지 이동 등
+          플러스원 기능 점검
+        </div>
+
+        <div class="week">
+          <b>15주차</b>
+          전체 페이지 통합 테스트,
+          오류 수정, README와 기획서 이미지 정리 및 배포 확인
+        </div>
+      </div>
+
+      <div class="risk">
+        <b>위험 1 · API 인증키 또는 요청 오류</b>
+        <br>
+        키 이름과 저장 위치, 요청 헤더, API 설정을 확인한다.
+        API 요청이 실패하면 오류 안내를 표시하고
+        키 설정을 수정한 뒤 다시 요청한다.
+      </div>
+
+      <div class="risk">
+        <b>위험 2 · API 응답 데이터 누락 또는 형식 차이</b>
+        <br>
+        응답 필드가 비어 있는 경우를 고려해
+        '정보 없음'으로 표시하고,
+        포스터가 없는 영화에는 대체 표시를 사용한다.
+        서로 다른 검색어와 영화 항목으로 반복 테스트한다.
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    무비앤북 (Movie &amp; Book) ·
+    Web Final Project Plan ·
+    GitHub: bowmouse
+  </footer>
+
+</main>
+</body>
+</html>

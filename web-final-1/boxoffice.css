@@ -1,0 +1,151 @@
+:root {
+  --accent: #b7833f;
+}
+
+main {
+  max-width: 1000px;
+}
+
+.bo-hero {
+  margin: 30px 0 22px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #17243a;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #e5c48f;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.bo-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.bo-note {
+  margin: 9px 0 0;
+  color: #d5dce8;
+}
+
+.bo-date {
+  margin: 14px 0 0;
+  color: #f1d5a4;
+  font-weight: 700;
+}
+
+.boxoffice {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.bo-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.bo-rank {
+  flex: 0 0 42px;
+  color: #a17439;
+  font-size: 1.55rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.bo-poster {
+  flex: 0 0 74px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #e7eaf0;
+}
+
+.bo-poster-image,
+.bo-poster-fallback {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.bo-poster-fallback {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: linear-gradient(145deg, #d9dfe8, #aeb9c9);
+  color: white;
+}
+
+.bo-poster-fallback span {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.bo-poster-fallback small {
+  font-size: .5rem;
+  letter-spacing: .1em;
+}
+
+.bo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bo-info h2 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.bo-info p {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.bo-change {
+  font-weight: 800;
+}
+
+@media (max-width: 520px) {
+  .bo-hero {
+    margin-top: 18px;
+    padding: 22px 18px;
+  }
+
+  .bo-item {
+    gap: 10px;
+    padding: 9px;
+  }
+
+  .bo-rank {
+    flex-basis: 27px;
+    font-size: 1.2rem;
+  }
+
+  .bo-poster {
+    flex-basis: 58px;
+  }
+
+  .bo-info h2 {
+    font-size: .98rem;
+  }
+
+  .bo-info p {
+    font-size: .77rem;
+  }
+}
