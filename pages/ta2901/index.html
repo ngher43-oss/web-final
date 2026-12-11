@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Movie Finder</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../../common.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Shared Header -->
+  <header id="site-header"></header>
+
+  <main class="container">
+
+      <h1>What's Your Mood Today?</h1>
+      <p>Choose your mood. We'll find the perfect movie for you.</p>
+
+        <form id="mood-search" class="mood-search" role="search">
+            <div class="mood-search-row">
+                <input id="mood-q" type="search" aria-label="Search movies by mood (any language)" placeholder="e.g. 무서운 영화, phim tình yêu buồn, space adventure" autocomplete="off">
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
+        <div class="mood-list">
+
+            <button type="button" class="mood" data-mood="happy" aria-pressed="false">
+                <span class="emoji">😊</span>
+                <strong class="mood-name">Happy</strong>
+                <span class="mood-desc">Comedy · Feel-good</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="sad" aria-pressed="false">
+                <span class="emoji">🥲</span>
+                <strong class="mood-name">Emotional</strong>
+                <span class="mood-desc">Drama · Romance</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="thrilled" aria-pressed="false">
+                <span class="emoji">😈</span>
+                <strong class="mood-name">Thrilled</strong>
+                <span class="mood-desc">Thriller · Mystery</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="relaxed" aria-pressed="false">
+                <span class="emoji">😌</span>
+                <strong class="mood-name">Relaxed</strong>
+                <span class="mood-desc">Healing · Slice of Life</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="adventure" aria-pressed="false">
+                <span class="emoji">🚀</span>
+                <strong class="mood-name">Adventurous</strong>
+                <span class="mood-desc">Adventure · Fantasy</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="romantic" aria-pressed="false">
+                <span class="emoji">💕</span>
+                <strong class="mood-name">Romantic</strong>
+                <span class="mood-desc">Romance · Comedy</span>
+            </button>
+
+        </div>
+
+        <section id="results">
+            <h2 id="result-title" hidden>Movies for your mood</h2>
+            <div class="movie-list" id="movie-list"></div>
+        </section>
+
+        <!-- 출처: MDN <dialog> https://developer.mozilla.org/docs/Web/HTML/Element/dialog (showModal, close, Esc로 닫힘) -->
+        <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+            <button type="button" id="detail-close" class="detail-close" aria-label="Close">✕</button>
+            <div id="detail-body" class="detail-body"></div>
+        </dialog>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="site-footer">
+        <p>자료 출처: TMDB(The Movie Database), OMDb API(omdbapi.com, CC BY-NC 4.0), 번역: MyMemory Translation API(mymemory.translated.net) — 평점: IMDb, Rotten Tomatoes, Metacritic</p>
+    </footer>
+
+    <!-- Shared JavaScript -->
+    <script src="../../config.js"></script>
+    <script src="keys.js"></script>
+    <script src="../../common.js"></script>
+
+    <!-- Page JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>
