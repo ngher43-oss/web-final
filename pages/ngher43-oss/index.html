@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="오늘의 인기곡을 발견하고 나만의 플레이리스트를 만드는 음악 여행">
+  <title>나만의 음악 여행</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="music-page">
+    <section class="hero section-wrap" id="board" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR DAILY SOUNDTRACK</p>
+        <h1 id="hero-title">오늘의 기분에<br>음악을 더하다<span class="accent">.</span></h1>
+        <p class="hero-description">새로운 노래를 발견하고, 마음에 담아 두고,<br class="desktop-break"> 나만의 음악 여행을 시작해 보세요.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#boxoffice">인기곡 둘러보기 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#plus-one">내 노래 모으기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>매일 새로운 사운드, 나만의 취향으로</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="음악을 듣는 순간을 표현한 그래픽">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="vinyl">
+          <div class="vinyl-groove"></div>
+          <div class="vinyl-label"><span>side<br>A</span><i>♫</i></div>
+        </div>
+        <div class="floating-note note-top" aria-hidden="true">♪</div>
+        <div class="floating-note note-bottom" aria-hidden="true">♫</div>
+        <div class="art-caption"><span>PLAY YOUR<br>OWN WAY</span><span class="caption-line"></span><span>VOL. 01</span></div>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-line"></span><span>04</span></div>
+    </section>
+
+    <section class="intro-strip" aria-label="사이트 소개">
+      <div class="section-wrap strip-inner">
+        <p>LISTEN <span>·</span> DISCOVER <span>·</span> KEEP</p>
+        <p>당신의 하루를 채우는 음악 아카이브</p>
+      </div>
+    </section>
+
+    <section class="section-wrap content-section chart-section" id="boxoffice" aria-labelledby="chart-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE SOUND OF TODAY</p>
+          <h2 id="chart-title">오늘의 박스오피스<span class="accent">.</span></h2>
+          <p class="section-description">대한민국에서 가장 많이 재생된 곡을 만나보세요.</p>
+        </div>
+        <button class="button button-outline" id="refresh-chart" type="button">새로고침 <span aria-hidden="true">↻</span></button>
+      </div>
+      <div class="chart-meta">
+        <span class="live-dot"></span>
+        <span>APPLE MUSIC · SOUTH KOREA</span>
+        <span class="meta-divider">/</span>
+        <span id="chart-date">최신 차트</span>
+      </div>
+      <p class="state-message" id="chart-state" role="status" aria-live="polite"></p>
+      <div class="track-list" id="chart-list"></div>
+      <p class="source-note">차트 데이터: <a href="https://rss.applemarketingtools.com/" target="_blank" rel="noopener noreferrer">Apple Music RSS Feed</a></p>
+    </section>
+
+    <section class="playlist-band" aria-label="플레이리스트 안내">
+      <div class="section-wrap playlist-band-inner">
+        <div class="playlist-symbol" aria-hidden="true"><span>♫</span></div>
+        <div>
+          <p class="eyebrow">A LITTLE MORE YOU</p>
+          <h2>마음에 드는 곡,<br>놓치지 않도록.</h2>
+        </div>
+        <a class="button button-light" href="#plus-one">내 플러스원 만들기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section-wrap content-section plus-section" id="plus-one" aria-labelledby="plus-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR PLUS ONE</p>
+          <h2 id="plus-title">내플러스원<span class="accent">.</span></h2>
+          <p class="section-description">노래나 가수 이름을 검색하고, 좋아하는 곡을 저장하세요.</p>
+        </div>
+        <span class="saved-count"><span id="saved-count">0</span>곡 저장됨</span>
+      </div>
+
+      <form class="search-form" id="search-form">
+        <label class="sr-only" for="song-query">노래 또는 가수 검색</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="song-query" name="query" type="search" placeholder="노래 제목이나 가수 이름을 입력해 보세요" autocomplete="off" required>
+        <button class="button button-primary" type="submit">검색 <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="search-hint">검색 결과는 iTunes Store 미리보기에서 제공됩니다.</p>
+      <p class="state-message" id="search-state" role="status" aria-live="polite"></p>
+      <div class="search-results track-grid" id="search-results"></div>
+
+      <div class="saved-heading">
+        <div>
+          <p class="eyebrow">COLLECTED MOMENTS</p>
+          <h3>내가 저장한 노래</h3>
+        </div>
+        <button class="text-button" id="clear-saved" type="button">모두 비우기 <span aria-hidden="true">×</span></button>
+      </div>
+      <p class="state-message" id="saved-state" role="status" aria-live="polite"></p>
+      <div class="saved-list track-grid" id="saved-list"></div>
+      <p class="storage-note">저장한 곡은 이 브라우저에 보관됩니다.</p>
+      <p class="source-note">검색 및 미리듣기: <a href="https://www.apple.com/itunes/" target="_blank" rel="noopener noreferrer">Apple iTunes Search API</a></p>
+    </section>
+
+    <section class="peer-section" id="peers" aria-labelledby="peers-title">
+      <div class="section-wrap content-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MUSIC IS BETTER TOGETHER</p>
+            <h2 id="peers-title">동료페이지<span class="accent">.</span></h2>
+            <p class="section-description">친구들의 음악 취향도 함께 여행해요. 사이트 주소를 등록하면 이 브라우저에 저장됩니다.</p>
+          </div>
+          <span class="peer-count">PEER SPACE <span>✳</span></span>
+        </div>
+        <p class="state-message" id="peer-state" role="status" aria-live="polite"></p>
+        <form class="peer-form" id="peer-form">
+          <div class="peer-slots" id="peer-slots"></div>
+          <div class="peer-form-footer">
+            <p>친구의 GitHub Pages 주소 등 http(s) 웹사이트 주소를 입력해 주세요.</p>
+            <button class="button button-primary" type="submit">친구 페이지 저장 <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <p>음악 자료 출처: Apple Music RSS Feed, iTunes Search API</p>
+  </footer>
+
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

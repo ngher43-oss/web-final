@@ -291,7 +291,7 @@ function rootPath() {
 
 // renderLayout : 없음 ⇒ 공용 헤더(서비스 이름, 메뉴)와 푸터(TMDB 고지)를 채우고, 필요하면 띠 문구(반환값 없음)
 // 헤더와 푸터 안에 페이지가 미리 써 둔 내용(예: 그 페이지의 자료 출처)은 그대로 두고 그 앞에 공용 내용을 넣습니다.
-// 메뉴는 고정: 보드, 박스오피스, 내 플러스원(config.js의 MY_ID가 비면 숨김), 동료 페이지, 고지
+// 메뉴는 고정: 보드, 박스오피스, 내플러스원(config.js의 MY_ID가 비면 숨김), 동료 페이지, 고지
 function renderLayout() {
   if (!hasConfig()) {
     document.body.insertAdjacentHTML("afterbegin",
@@ -309,13 +309,13 @@ function renderLayout() {
   const menu = [
     { href: "index.html", name: "보드" },
     { href: "boxoffice.html", name: "박스오피스" },
-    { href: "pages/" + myId + "/index.html", name: "내 플러스원" },
+    { href: "pages/" + myId + "/index.html", name: "내플러스원" },
     { href: "pages.html", name: "동료 페이지" },
     { href: "about.html", name: "고지" }
   ];
   let items = "";
   for (const m of menu) {
-    if (m.name === "내 플러스원" && myId === "") {
+    if (m.name === "내플러스원" && myId === "") {
       continue;                        // MY_ID가 비어 있으면 메뉴에서 뺌
     }
     const current = m.href === here ? ' aria-current="page"' : "";

@@ -68,7 +68,7 @@ h1 {
 }
 
 .site-name::before {
-  content: "🎬 ";   /* 이모지를 빼려면 이 규칙을 지웁니다 */
+  content: "\1F3AC\0020";   /* 이모지를 빼려면 이 규칙을 지웁니다 */
 }
 
 #site-header ul {
